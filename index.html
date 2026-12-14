@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madhesh Prasath — Product &amp; UI/UX Designer · Motion Graphics &amp; Video</title>
+  <meta name="description" content="Portfolio of Madhesh Prasath, Product &amp; UI/UX Designer with 7+ years of experience in enterprise design systems, AI-driven workflows, motion graphics, and video editing." />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:title" content="Madhesh Prasath — UI/UX &amp; Product Designer · Motion &amp; Video" />
+  <meta property="og:description" content="7+ years crafting enterprise UX, multi-brand Figma design systems, AI experiences, and motion-driven product storytelling." />
+  <meta property="og:type" content="website" />
+
+  <!-- Prevent theme flash before CSS loads -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mp-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Space Grotesk (Display), Archivo (Body), JetBrains Mono (Tags & Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Skip to main content for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Subtle Desktop Cursor Glow & Contextual Action Pill -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">View ↗</div>
+
+  <!-- Floating Glass-Pill Header (Brand block removed) -->
+  <header class="site-header">
+    <div class="header-pill">
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#top" class="nav-link is-active">Home</a>
+        <a href="#work" class="nav-link">Case Studies</a>
+        <a href="#motion" class="nav-link">Motion &amp; Video</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light mode" title="Toggle Dark / Light Theme">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#top" class="mobile-nav__link">Home</a>
+        <a href="#work" class="mobile-nav__link">Case Studies</a>
+        <a href="#motion" class="mobile-nav__link">Motion &amp; Video</a>
+        <a href="#experience" class="mobile-nav__link">Experience</a>
+        <a href="#skills" class="mobile-nav__link">Skills</a>
+        <a href="#contact" class="mobile-nav__link">Contact</a>
+        <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav__link mobile-nav__link--accent">Download Resume (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION (Identity-First Editorial Layout) -->
+    <section id="top" class="hero section">
+      <div class="container">
+        <div class="hero-identity reveal" style="--delay: 0ms">
+          <div class="hero-avatar-wrap">
+            <img
+              src="assets/profile.jpg"
+              alt="Madhesh Prasath"
+              class="hero-avatar"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <div class="hero-avatar-fallback" aria-hidden="true">MP</div>
+            <span class="hero-avatar-badge" title="Open to Product & UI/UX roles">✨ 7+ Yrs</span>
+          </div>
+
+          <div class="eyebrow reveal" style="--delay: 60ms">
+            <span>👋 Hi, I'm Madhesh Prasath · Product &amp; UI/UX Designer · Motion &amp; Video</span>
+          </div>
+
+          <h1 class="hero-title hero-title--centered reveal" style="--delay: 120ms">
+            Designing clarity for <span class="text-accent">complex enterprise</span> &amp; AI products—brought to life with motion.
+          </h1>
+
+          <p class="hero-subtitle hero-subtitle--centered reveal" style="--delay: 180ms">
+            7+ years of IT &amp; design experience at Tata Consultancy Services with a Computer Science foundation. I bridge scalable Figma design systems, AI-assisted workflows, and high-impact After Effects storytelling.
+          </p>
+
+          <div class="hero-ctas hero-ctas--centered reveal" style="--delay: 240ms">
+            <a href="#work" class="btn btn--primary" data-magnetic>
+              <span>Explore Case Studies</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <button type="button" class="btn btn--secondary" id="heroWatchReelBtn" data-magnetic>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>🎬 Watch Explainer Reel</span>
+            </button>
+
+            <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+              <span>📄 Resume PDF</span>
+            </a>
+
+            <button type="button" class="btn btn--ghost" data-copy-email="mprasathks@gmail.com">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>mprasathks@gmail.com</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recruiter / Hiring Manager Quick-Scan Impact Strip -->
+      <div class="container">
+        <div class="impact-strip reveal" style="--delay: 300ms" aria-label="Key Career Impact Metrics">
+          <div class="impact-item">
+            <span class="impact-item__num" data-count-to="7" data-suffix="+ Yrs">7+ Yrs</span>
+            <span class="impact-item__label">IT &amp; Design Experience (5+ Yrs UI/UX &amp; Motion)</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-item__num" data-count-to="10000" data-suffix="+">10,000+</span>
+            <span class="impact-item__label">Enterprise Users Lifted via AI Workflows</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-item__num" data-count-to="120" data-suffix="+">120+</span>
+            <span class="impact-item__label">Multi-Brand Figma Components &amp; Tokens</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-item__num" data-prefix="~" data-count-to="30" data-suffix="%">~30%</span>
+            <span class="impact-item__label">Faster Multi-Step Task Completion</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-item__num" data-prefix="~" data-count-to="40" data-suffix="%">~40%</span>
+            <span class="impact-item__label">Faster Design-to-Developer Handoff</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC CAPABILITIES MARQUEE -->
+    <div class="marquee-band" aria-label="Core Capabilities">
+      <div class="marquee-track">
+        <span>🎨 Product &amp; UI/UX Design</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span>🧩 Figma Design Systems (120+ Components)</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span>🎬 Motion Graphics &amp; After Effects</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span>🤖 AI-Assisted Workflows</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span>🎥 Commercial Video Editing</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span>♿ WCAG 2.1 AA Accessibility</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span>⚡ Rapid Vibe-to-Code Prototyping</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <!-- Duplicate for seamless loop -->
+        <span aria-hidden="true">🎨 Product &amp; UI/UX Design</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span aria-hidden="true">🧩 Figma Design Systems (120+ Components)</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span aria-hidden="true">🎬 Motion Graphics &amp; After Effects</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span aria-hidden="true">🤖 AI-Assisted Workflows</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span aria-hidden="true">🎥 Commercial Video Editing</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span aria-hidden="true">♿ WCAG 2.1 AA Accessibility</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+        <span aria-hidden="true">⚡ Rapid Vibe-to-Code Prototyping</span>
+        <span class="marquee-sep" aria-hidden="true">·</span>
+      </div>
+    </div>
+
+    <!-- SELECTED UI/UX & AI CASE STUDIES -->
+    <section id="work" class="section section--bordered">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">01 · 🎨 Selected Work</span>
+            <h2 class="section-title">UI/UX Case Studies</h2>
+            <p class="section-desc">
+              End-to-end product architecture and scalable Figma design systems—from mobile app concepts to enterprise digital experiences.
+            </p>
+          </div>
+          <a href="https://maddyks.framer.ai/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+            <span>Full Framer Archive</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Rendered dynamically from script.js for easy Vibe-Code editing -->
+        <div class="case-studies-grid" id="caseStudiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- MOTION GRAPHICS, EXPLAINER VIDEOS & SOCIAL CREATIVES -->
+    <section id="motion" class="section section--bordered">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">02 · 🎬 Motion &amp; Video Editing</span>
+            <h2 class="section-title">Explainer Videos, Campaigns &amp; Reels</h2>
+            <p class="section-desc">
+              Motion-enhanced product demos, Government e Marketplace (GeM) commercial campaigns, and short-form social storytelling—playable right here in Theater Mode.
+            </p>
+          </div>
+          <div class="filter-count mono-tag" id="mediaCount" aria-live="polite">12 Items</div>
+        </div>
+
+        <!-- Interactive Category Filters -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter motion and video projects" id="mediaFilterBar">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All Work (12)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="explainer">Explainer Videos · Drive (2)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="youtube">YouTube Campaigns (4)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="shorts">Shorts &amp; Playlists (2)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="instagram">Instagram Reels &amp; Posts (4)</button>
+        </div>
+
+        <!-- Media Grid (populated by script.js) -->
+        <div class="media-grid" id="mediaGrid"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="section section--bordered">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">03 · 💼 Career Trajectory</span>
+            <h2 class="section-title">Experience &amp; Measurable Impact</h2>
+            <p class="section-desc">
+              A rare progression from supporting 50,000+ IoT production users to leading enterprise UI/UX design systems and AI-assisted product experiences.
+            </p>
+          </div>
+          <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+            <span>View Full Resume (PDF)</span>
+          </a>
+        </div>
+
+        <div class="zigzag-timeline">
+          <!-- Step 1 (Latest) -->
+          <div class="timeline-step timeline-step--left reveal">
+            <div class="timeline-step__node" style="--node-bg: var(--color-accent-solid); --node-fg: var(--color-accent-on-solid);">
+              <span aria-hidden="true">🚀</span>
+            </div>
+            <article class="timeline-card">
+              <div class="timeline-card__meta">
+                <span class="mono-tag mono-tag--accent">AUG 2025 – PRESENT</span>
+                <span class="timeline-card__company">TCS · Chennai</span>
+              </div>
+              <h3 class="timeline-card__role">Product Designer</h3>
+              <p class="timeline-edu-note">AI-driven enterprise workflows (<strong>~30%</strong> faster completion across 10k+ users), motion product demos, and <strong>25+</strong> reusable AI interaction patterns.</p>
+            </article>
+          </div>
+
+          <!-- Step 2 (Right) -->
+          <div class="timeline-step timeline-step--right reveal">
+            <div class="timeline-step__node" style="--node-bg: var(--color-sticker-pink); --node-fg: #09090B;">
+              <span aria-hidden="true">🎨</span>
+            </div>
+            <article class="timeline-card">
+              <div class="timeline-card__meta">
+                <span class="mono-tag">JUL 2020 – JUN 2025</span>
+                <span class="timeline-card__company">TCS · Chennai</span>
+              </div>
+              <h3 class="timeline-card__role">UI/UX Designer</h3>
+              <p class="timeline-edu-note">Multi-brand Figma design system (<strong>120+ components</strong>, ~40% faster handoff) and WCAG 2.1 AA operational dashboards for <strong>5,000+</strong> daily users.</p>
+            </article>
+          </div>
+
+          <!-- Step 3 (Left) -->
+          <div class="timeline-step timeline-step--left reveal">
+            <div class="timeline-step__node" style="--node-bg: var(--color-sticker-cyan); --node-fg: #09090B;">
+              <span aria-hidden="true">⚡</span>
+            </div>
+            <article class="timeline-card">
+              <div class="timeline-card__meta">
+                <span class="mono-tag">SEP 2019 – MAY 2020</span>
+                <span class="timeline-card__company">TCS · Chennai</span>
+              </div>
+              <h3 class="timeline-card__role">Production Support Engineer</h3>
+              <p class="timeline-edu-note">Supported IoT enterprise workflows for <strong>50,000+</strong> active users at 99%+ SLA, turning ticket insights into UX fixes (~20% fewer repeat tickets).</p>
+            </article>
+          </div>
+
+          <!-- Step 4 (Right - Studies) -->
+          <div class="timeline-step timeline-step--right reveal">
+            <div class="timeline-step__node" style="--node-bg: var(--color-sticker-amber); --node-fg: #09090B;">
+              <span aria-hidden="true">🎓</span>
+            </div>
+            <article class="timeline-card timeline-card--edu">
+              <div class="timeline-card__meta">
+                <span class="mono-tag">2015 – 2019</span>
+                <span class="timeline-card__company">KLN College of Engineering · Madurai</span>
+              </div>
+              <h3 class="timeline-card__role">B.E. Computer Science &amp; Engineering</h3>
+              <p class="timeline-edu-note">Completed Bachelor's degree in Computer Science &amp; Engineering, building strong academic foundations in programming, software systems, and human-computer interaction.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLSTACK -->
+    <section id="skills" class="section section--bordered">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">04 · ⚡ Capabilities</span>
+            <h2 class="section-title">Skills &amp; Creative Stack</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3 class="skill-group__title">Product &amp; UX Strategy</h3>
+            <div class="chip-list">
+              <span class="chip">Product Design</span>
+              <span class="chip">UX Strategy</span>
+              <span class="chip">User Research</span>
+              <span class="chip">Usability Testing</span>
+              <span class="chip">Information Architecture</span>
+              <span class="chip">Wireframing</span>
+              <span class="chip">Interaction Design</span>
+              <span class="chip">Design Systems</span>
+              <span class="chip">Design Tokens</span>
+              <span class="chip">WCAG 2.1 AA Accessibility</span>
+              <span class="chip">Responsive Design</span>
+              <span class="chip">Agile / Scrum</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group__title">AI Design &amp; Motion Storytelling</h3>
+            <div class="chip-list">
+              <span class="chip">Human–AI Interaction</span>
+              <span class="chip">AI Conversational UX</span>
+              <span class="chip">Prompt Experience Design</span>
+              <span class="chip">Motion Graphics</span>
+              <span class="chip">Video Editing</span>
+              <span class="chip">Commercial Product Demos</span>
+              <span class="chip">Visual Storytelling</span>
+              <span class="chip">Micro-Interactions</span>
+              <span class="chip">Vibe-to-Code Prototyping</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <h3 class="skill-group__title">Core Tools</h3>
+            <div class="chip-list">
+              <span class="chip chip--highlight">Figma</span>
+              <span class="chip chip--highlight">Adobe After Effects</span>
+              <span class="chip chip--highlight">Framer</span>
+              <span class="chip">Adobe Illustrator</span>
+              <span class="chip">Adobe Photoshop</span>
+              <span class="chip">Adobe XD</span>
+              <span class="chip">Miro</span>
+              <span class="chip">Google AI Studio</span>
+              <span class="chip">Claude Code</span>
+              <span class="chip">Stitch</span>
+              <span class="chip">Lovable</span>
+              <span class="chip">GitHub Copilot</span>
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & HIRING CTA -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-card__copy">
+            <span class="eyebrow">05 · 📬 Let's Connect</span>
+            <h2 class="section-title">Looking for a Senior UI/UX Designer who ships systems and motion?</h2>
+            <p class="section-desc">
+              Available for Product Design, Senior UI/UX, Design Systems, and Motion-driven roles. Reach out directly or download my resume.
+            </p>
+
+            <div class="contact-actions">
+              <a href="mailto:mprasathks@gmail.com" class="btn btn--primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Email Madhesh</span>
+              </a>
+              <button type="button" class="btn btn--secondary" data-copy-email="mprasathks@gmail.com">
+                <span>Copy Email</span>
+              </button>
+              <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                <span>📄 Resume PDF</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-links">
+            <a href="tel:+919629219628" class="contact-link-row">
+              <span class="contact-link-row__label">Phone</span>
+              <span class="contact-link-row__val">+91 96292 19628</span>
+            </a>
+            <a href="mailto:mprasathks@gmail.com" class="contact-link-row">
+              <span class="contact-link-row__label">Email</span>
+              <span class="contact-link-row__val">mprasathks@gmail.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ksmaddy/" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+              <span class="contact-link-row__label">LinkedIn</span>
+              <span class="contact-link-row__val">linkedin.com/in/ksmaddy ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="currentYear">2026</span> Madhesh Prasath · Chennai, India</span>
+      <span>Built with clean HTML, CSS &amp; JS</span>
+    </div>
+  </footer>
+
+  <!-- ACCESSIBLE VIDEO THEATER MODAL (<dialog>) -->
+  <dialog class="theater-modal" id="theaterModal" aria-labelledby="theaterTitle">
+    <div class="theater-modal__shell">
+      <div class="theater-modal__header">
+        <div class="theater-modal__title-wrap">
+          <span class="mono-tag mono-tag--accent" id="theaterBadge">VIDEO PLAYER</span>
+          <h2 class="theater-modal__title" id="theaterTitle">Video Title</h2>
+        </div>
+
+        <div class="theater-modal__controls">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm" id="theaterExternalLink">
+            <span>Open Original</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <button type="button" class="icon-btn" id="theaterCloseBtn" aria-label="Close video player">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="theater-modal__frame-wrap" id="theaterFrameWrap">
+        <!-- Iframe injected on demand by script.js -->
+      </div>
+
+      <p class="theater-modal__note" id="theaterNote"></p>
+    </div>
+  </dialog>
+
+  <!-- NDA PASSCODE MODAL (<dialog>) -->
+  <dialog class="nda-modal" id="ndaModal" aria-labelledby="ndaModalTitle">
+    <form class="nda-modal__shell" id="ndaForm" novalidate>
+      <div class="nda-modal__header">
+        <span class="mono-tag mono-tag--accent">🔒 NDA PROTECTED</span>
+        <button type="button" class="icon-btn" id="ndaCloseBtn" aria-label="Close passcode dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <h2 class="nda-modal__title" id="ndaModalTitle">Unlock Client &amp; Enterprise Work</h2>
+      <p class="nda-modal__desc">
+        Enterprise case studies, commercial campaigns, and internal product explainers are encrypted under NDA. Enter the recruiter passcode to decrypt and view them.
+      </p>
+
+      <div class="nda-modal__field">
+        <label for="ndaPasscodeInput" class="nda-modal__label">Passcode</label>
+        <input
+          type="password"
+          id="ndaPasscodeInput"
+          class="nda-modal__input"
+          autocomplete="off"
+          placeholder="Enter passcode"
+          required
+        />
+        <p class="nda-modal__error" id="ndaError" role="alert"></p>
+      </div>
+
+      <div class="nda-modal__actions">
+        <button type="submit" class="btn btn--primary" id="ndaSubmitBtn">
+          <span>🔓 Unlock NDA Work</span>
+        </button>
+        <a href="mailto:mprasathks@gmail.com?subject=Requesting%20Portfolio%20NDA%20Passcode" class="btn btn--ghost">
+          <span>Request Passcode</span>
+        </a>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Polite Live Region Toast for Copy-to-Clipboard -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>

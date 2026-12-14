@@ -1,0 +1,15 @@
+# Large local MP4s (>100MB GitHub limit — streamed via Google Drive online)
+Videos/*.mp4
+Videos/
+
+# Raw unencrypted NDA images (encrypted inside nda-vault.json)
+assets/Case Study 03.png
+assets/case-study-01.jpg
+assets/GeM1.png
+assets/Gem2.png
+
+# Local notes & agent skills
+Case Study/
+.agents/
+.DS_Store
+Thumbs.db
