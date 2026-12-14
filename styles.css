@@ -37,62 +37,62 @@
   --header-height: 68px;
 }
 
-/* Dark Theme (Default — Funky Studio Night) */
+/* Dark Theme (Default — Midnight Slate + Electric Sky & Tangerine) */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg-canvas: #0D0D12;
-  --color-bg-surface: #16161F;
-  --color-bg-elevated: #20202D;
-  --color-bg-header: rgba(22, 22, 31, 0.88);
-  --color-text-primary: #FAFAFA;
-  --color-text-secondary: #B4B4C4;
-  --color-text-muted: #84849A;
-  --color-border-subtle: #2D2D3D;
-  --color-border-strong: #FAFAFA;
-  --color-accent-solid: #BEF264;
-  --color-accent-hover: #D9F99D;
-  --color-accent-on-solid: #09090B;
-  --color-accent-soft: rgba(190, 242, 100, 0.16);
-  --color-accent-text: #BEF264;
-  --color-sticker-pink: #F472B6;
-  --color-sticker-amber: #FBBF24;
-  --color-sticker-cyan: #22D3EE;
-  --color-focus-ring: #BEF264;
+  --color-bg-canvas: #0A0E17;
+  --color-bg-surface: #121826;
+  --color-bg-elevated: #1B2336;
+  --color-bg-header: rgba(18, 24, 38, 0.90);
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-border-subtle: #263147;
+  --color-border-strong: #F8FAFC;
+  --color-accent-solid: #38BDF8;
+  --color-accent-hover: #7DD3FC;
+  --color-accent-on-solid: #0A0E17;
+  --color-accent-soft: rgba(56, 189, 248, 0.16);
+  --color-accent-text: #38BDF8;
+  --color-sticker-pink: #FF6B35;
+  --color-sticker-amber: #FACC15;
+  --color-sticker-cyan: #A78BFA;
+  --color-focus-ring: #38BDF8;
   --color-status: #34D399;
-  --color-glow: rgba(244, 114, 182, 0.14);
-  --color-dot-grid: rgba(255, 255, 255, 0.07);
-  --shadow-hard: 4px 4px 0px #BEF264;
-  --shadow-hard-sm: 3px 3px 0px #BEF264;
-  --shadow-card: 6px 6px 0px #27273A;
+  --color-glow: rgba(56, 189, 248, 0.14);
+  --color-dot-grid: rgba(248, 250, 252, 0.08);
+  --shadow-hard: 4px 4px 0px #38BDF8;
+  --shadow-hard-sm: 3px 3px 0px #38BDF8;
+  --shadow-card: 6px 6px 0px #1E293B;
 }
 
-/* Light Theme (Playful Editorial Paper) */
+/* Light Theme (Gallery Paper + Electric Indigo & Tangerine) */
 html[data-theme="light"] {
   color-scheme: light;
-  --color-bg-canvas: #FFFDF7;
+  --color-bg-canvas: #F8F7F4;
   --color-bg-surface: #FFFFFF;
-  --color-bg-elevated: #FEF3C7;
+  --color-bg-elevated: #EEF2FF;
   --color-bg-header: rgba(255, 255, 255, 0.92);
-  --color-text-primary: #18181B;
-  --color-text-secondary: #3F3F46;
-  --color-text-muted: #52525B;
-  --color-border-subtle: #18181B;
-  --color-border-strong: #18181B;
-  --color-accent-solid: #EC4899;
-  --color-accent-hover: #DB2777;
+  --color-text-primary: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6B7280;
+  --color-border-subtle: #111827;
+  --color-border-strong: #111827;
+  --color-accent-solid: #4F46E5;
+  --color-accent-hover: #4338CA;
   --color-accent-on-solid: #FFFFFF;
-  --color-accent-soft: rgba(236, 72, 153, 0.14);
-  --color-accent-text: #DB2777;
-  --color-sticker-pink: #F472B6;
-  --color-sticker-amber: #FBBF24;
-  --color-sticker-cyan: #22D3EE;
-  --color-focus-ring: #EC4899;
+  --color-accent-soft: rgba(79, 70, 229, 0.12);
+  --color-accent-text: #4F46E5;
+  --color-sticker-pink: #FF6B35;
+  --color-sticker-amber: #FACC15;
+  --color-sticker-cyan: #06B6D4;
+  --color-focus-ring: #4F46E5;
   --color-status: #059669;
-  --color-glow: rgba(236, 72, 153, 0.12);
-  --color-dot-grid: rgba(24, 24, 27, 0.08);
-  --shadow-hard: 4px 4px 0px #18181B;
-  --shadow-hard-sm: 3px 3px 0px #18181B;
-  --shadow-card: 6px 6px 0px #18181B;
+  --color-glow: rgba(79, 70, 229, 0.10);
+  --color-dot-grid: rgba(17, 24, 39, 0.08);
+  --shadow-hard: 4px 4px 0px #111827;
+  --shadow-hard-sm: 3px 3px 0px #111827;
+  --shadow-card: 6px 6px 0px #111827;
 }
 
 /* Suppress transitions during theme swap to prevent smearing */
@@ -122,8 +122,6 @@ body {
   line-height: 1.6;
   color: var(--color-text-primary);
   background-color: var(--color-bg-canvas);
-  background-image: radial-gradient(var(--color-dot-grid) 1.25px, transparent 1.25px);
-  background-size: 22px 22px;
   overflow-x: hidden;
 }
 
@@ -196,6 +194,22 @@ button {
   transform-origin: left center;
 }
 
+/* Interactive Glowing Dot-Matrix Canvas (soft fade-off trail) */
+.dot-glow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (hover: none) {
+  .dot-glow-canvas {
+    display: none;
+  }
+}
+
 /* Subtle Desktop Cursor Spotlight */
 .cursor-glow {
   position: fixed;
@@ -231,7 +245,7 @@ button {
 }
 
 .section--bordered {
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 0;
 }
 
 .section-header {

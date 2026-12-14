@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Skip to main content for keyboard users -->
@@ -41,7 +41,8 @@
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- Subtle Desktop Cursor Glow & Contextual Action Pill -->
+  <!-- Interactive Glowing Dot Grid Canvas (with fade-off trail) + Cursor Glow -->
+  <canvas class="dot-glow-canvas" id="dotGlowCanvas" aria-hidden="true"></canvas>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="cursor-pill" id="cursorPill" aria-hidden="true">View ↗</div>
 
@@ -560,6 +561,6 @@
   <!-- Polite Live Region Toast for Copy-to-Clipboard -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

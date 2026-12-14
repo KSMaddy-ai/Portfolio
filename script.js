@@ -145,22 +145,168 @@ function initScrollProgress() {
 
 function initCursorGlow() {
   const glow = document.getElementById('cursorGlow');
-  if (!glow) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('dotGlowCanvas');
+  if (!glow && !canvas) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const baseCanvas = canvas ? document.createElement('canvas') : null;
+  const baseCtx = baseCanvas ? baseCanvas.getContext('2d') : null;
+  const GRID = 22;
+  const OFFSET = 11;
+  const RADIUS = 210;
+  const FADE_MS = 1400;
+  const trail = [];
+  let rafId = null;
+  let lastAddX = -999;
+  let lastAddY = -999;
+
+  const getPalette = () => {
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    return theme === 'light'
+      ? { base: 'rgba(17, 24, 39, 0.10)', glow: '79, 70, 229' }
+      : { base: 'rgba(248, 250, 252, 0.09)', glow: '56, 189, 248' };
+  };
+
+  const drawBaseGrid = () => {
+    if (!canvas || !ctx || !baseCanvas || !baseCtx) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    baseCtx.clearRect(0, 0, w, h);
+    baseCtx.fillStyle = getPalette().base;
+    for (let gx = OFFSET; gx <= w; gx += GRID) {
+      for (let gy = OFFSET; gy <= h; gy += GRID) {
+        baseCtx.beginPath();
+        baseCtx.arc(gx, gy, 1.35, 0, Math.PI * 2);
+        baseCtx.fill();
+      }
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(baseCanvas, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const resizeCanvas = () => {
+    if (!canvas || !ctx || !baseCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    baseCanvas.width = canvas.width;
+    baseCanvas.height = canvas.height;
+    drawBaseGrid();
+  };
+
+  if (canvas && ctx) {
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    // Redraw base dots when Dark/Light theme toggles
+    new MutationObserver(drawBaseGrid).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
+
+  const renderTrail = (now) => {
+    rafId = null;
+    if (!canvas || !ctx || !baseCanvas) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(baseCanvas, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Time-based decay (consistent 1.4s fade across 60Hz/120Hz/144Hz displays)
+    for (let i = trail.length - 1; i >= 0; i--) {
+      const age = now - trail[i].t;
+      const life = 1 - age / FADE_MS;
+      if (life <= 0) {
+        trail.splice(i, 1);
+      } else {
+        trail[i].life = life * life;
+      }
+    }
+
+    if (!trail.length) return;
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (let i = 0; i < trail.length; i++) {
+      const p = trail[i];
+      if (p.x - RADIUS < minX) minX = p.x - RADIUS;
+      if (p.y - RADIUS < minY) minY = p.y - RADIUS;
+      if (p.x + RADIUS > maxX) maxX = p.x + RADIUS;
+      if (p.y + RADIUS > maxY) maxY = p.y + RADIUS;
+    }
+
+    const startX = Math.max(OFFSET, Math.floor((minX - OFFSET) / GRID) * GRID + OFFSET);
+    const startY = Math.max(OFFSET, Math.floor((minY - OFFSET) / GRID) * GRID + OFFSET);
+    const endX = Math.min(window.innerWidth, Math.ceil((maxX - OFFSET) / GRID) * GRID + OFFSET);
+    const endY = Math.min(window.innerHeight, Math.ceil((maxY - OFFSET) / GRID) * GRID + OFFSET);
+    const rgb = getPalette().glow;
+
+    for (let gx = startX; gx <= endX; gx += GRID) {
+      for (let gy = startY; gy <= endY; gy += GRID) {
+        let strength = 0;
+        for (let i = 0; i < trail.length; i++) {
+          const p = trail[i];
+          const dx = gx - p.x;
+          const dy = gy - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < RADIUS) {
+            const falloff = Math.pow(1 - dist / RADIUS, 1.7) * p.life;
+            if (falloff > strength) strength = falloff;
+          }
+        }
+        if (strength > 0.015) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 1.45 + strength * 1.3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.95, strength).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+    }
+
+    rafId = requestAnimationFrame(renderTrail);
+  };
 
   window.addEventListener(
     'mousemove',
     (e) => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
-      glow.classList.add('is-visible');
+      const x = e.clientX;
+      const y = e.clientY;
+
+      if (glow) {
+        glow.style.left = `${x}px`;
+        glow.style.top = `${y}px`;
+        glow.classList.add('is-visible');
+      }
+
+      if (canvas && ctx) {
+        const now = performance.now();
+        const moved = Math.hypot(x - lastAddX, y - lastAddY);
+        if (moved >= 5 || !trail.length) {
+          trail.push({ x, y, t: now, life: 1.0 });
+          if (trail.length > 64) trail.shift();
+          lastAddX = x;
+          lastAddY = y;
+        } else if (trail.length) {
+          trail[trail.length - 1].t = now;
+          trail[trail.length - 1].life = 1.0;
+        }
+        if (!rafId) rafId = requestAnimationFrame(renderTrail);
+      }
     },
     { passive: true }
   );
 
   document.addEventListener('mouseleave', () => {
-    glow.classList.remove('is-visible');
+    if (glow) glow.classList.remove('is-visible');
   });
 }
 
