@@ -165,7 +165,7 @@ function initCursorGlow() {
     const theme = document.documentElement.getAttribute('data-theme') || 'dark';
     return theme === 'light'
       ? { base: 'rgba(17, 24, 39, 0.10)', glow: '79, 70, 229' }
-      : { base: 'rgba(248, 250, 252, 0.09)', glow: '56, 189, 248' };
+      : { base: 'rgba(226, 232, 240, 0.08)', glow: '129, 140, 248' };
   };
 
   const drawBaseGrid = () => {
