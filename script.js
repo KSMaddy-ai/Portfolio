@@ -488,14 +488,19 @@ function renderMediaGrid(filterGroup) {
     container.innerHTML = `
       <div class="nda-banner">
         <div class="nda-lock-icon" aria-hidden="true">🔒</div>
-        <span class="mono-tag mono-tag--accent">AES-256 ENCRYPTED · NDA PROTECTED</span>
+        <span class="mono-tag mono-tag--accent">🔒 NDA PROTECTED</span>
         <h3 class="nda-banner__title">Commercial Campaigns, Explainer Videos &amp; Reels</h3>
         <p class="nda-banner__desc">
-          12 client &amp; internal motion projects are encrypted under NDA and hidden from public source code. Enter your recruiter passcode to unlock them.
+          12 client &amp; internal motion projects are protected under NDA. Enter your recruiter passcode to unlock them, or email <a href="mailto:mprasathks@gmail.com?subject=Requesting%20Portfolio%20NDA%20Passcode" style="color: var(--color-accent-text); text-decoration: underline; text-underline-offset: 3px;">mprasathks@gmail.com</a> to request access.
         </p>
-        <button type="button" class="btn btn--primary" data-open-nda>
-          <span>🔓 Unlock NDA Motion &amp; Video</span>
-        </button>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">
+          <button type="button" class="btn btn--primary" data-open-nda>
+            <span>🔓 Unlock with Passcode</span>
+          </button>
+          <a href="mailto:mprasathks@gmail.com?subject=Requesting%20Portfolio%20NDA%20Passcode" class="btn btn--secondary">
+            <span>Request Passcode</span>
+          </a>
+        </div>
       </div>
     `;
     container.querySelectorAll('[data-open-nda]').forEach((el) => {
