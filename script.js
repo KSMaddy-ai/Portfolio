@@ -412,7 +412,7 @@ function renderCaseStudies() {
         <div class="nda-lock-icon" aria-hidden="true">🔒</div>
         <span class="mono-tag mono-tag--accent">03 · NDA PROTECTED</span>
         <h3 class="case-card__title" style="margin-top: var(--space-3);">Enterprise &amp; Client Case Study</h3>
-        <p class="case-card__desc">Protected under NDA. Enter your recruiter passcode to decrypt and view this case study.</p>
+        <p class="case-card__desc">Protected under NDA. Enter your recruiter passcode to unlock and view this case study.</p>
         <span class="btn btn--primary btn--sm" style="margin-top: var(--space-4);">🔓 Unlock with Passcode</span>
       </button>
     `;

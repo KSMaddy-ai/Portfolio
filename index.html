@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- Skip to main content for keyboard users -->
@@ -109,16 +109,19 @@
     <section id="top" class="hero section">
       <div class="container">
         <div class="hero-identity reveal" style="--delay: 0ms">
-          <div class="hero-avatar-wrap">
-            <img
-              src="assets/profile.jpg"
-              alt="Madhesh Prasath"
-              class="hero-avatar"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-            />
-            <div class="hero-avatar-fallback" aria-hidden="true">MP</div>
+          <a href="#contact" class="hero-avatar-wrap" aria-label="Contact Madhesh">
+            <span class="hero-avatar-tooltip" aria-hidden="true">👆 Contact me!</span>
+            <div class="hero-avatar-circle">
+              <img
+                src="assets/Madhesh.png"
+                alt="Madhesh Prasath"
+                class="hero-avatar"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+              />
+              <div class="hero-avatar-fallback" aria-hidden="true">MP</div>
+            </div>
             <span class="hero-avatar-badge" title="Open to Product & UI/UX roles">✨ 7+ Yrs</span>
-          </div>
+          </a>
 
           <div class="eyebrow reveal" style="--delay: 60ms">
             <span>👋 Hi, I'm Madhesh Prasath · Product &amp; UI/UX Designer · Motion &amp; Video</span>
@@ -129,36 +132,19 @@
           </h1>
 
           <p class="hero-subtitle hero-subtitle--centered reveal" style="--delay: 180ms">
-            7+ years of IT &amp; design experience at Tata Consultancy Services with a Computer Science foundation. I bridge scalable Figma design systems, AI-assisted workflows, and high-impact After Effects storytelling.
+            7+ years at Tata Consultancy Services turning messy enterprise flows into calm, human interfaces—backed by a CS degree, scalable Figma systems, and After Effects storytelling.
           </p>
 
           <div class="hero-ctas hero-ctas--centered reveal" style="--delay: 240ms">
-            <a href="#work" class="btn btn--primary" data-magnetic>
-              <span>Explore Case Studies</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+            <a href="#work" class="scroll-cue" data-magnetic>
+              <span>Explore my works</span>
+              <span class="scroll-cue__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </span>
             </a>
-
-            <button type="button" class="btn btn--secondary" id="heroWatchReelBtn" data-magnetic>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
-              <span>🎬 Watch Explainer Reel</span>
-            </button>
-
-            <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-              <span>📄 Resume PDF</span>
-            </a>
-
-            <button type="button" class="btn btn--ghost" data-copy-email="mprasathks@gmail.com">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>mprasathks@gmail.com</span>
-            </button>
           </div>
         </div>
       </div>
@@ -172,7 +158,7 @@
           </div>
           <div class="impact-item">
             <span class="impact-item__num" data-count-to="10000" data-suffix="+">10,000+</span>
-            <span class="impact-item__label">Enterprise Users Lifted via AI Workflows</span>
+            <span class="impact-item__label">Enterprise Users Impacted</span>
           </div>
           <div class="impact-item">
             <span class="impact-item__num" data-count-to="120" data-suffix="+">120+</span>
@@ -259,7 +245,7 @@
             <span class="eyebrow">02 · 🎬 Motion &amp; Video Editing</span>
             <h2 class="section-title">Explainer Videos, Campaigns &amp; Reels</h2>
             <p class="section-desc">
-              Motion-enhanced product demos, Government e Marketplace (GeM) commercial campaigns, and short-form social storytelling—playable right here in Theater Mode.
+              Product explainer demos, commercial brand campaigns, and short-form social reels—crafted to turn complex ideas into stories people actually want to watch.
             </p>
           </div>
           <div class="filter-count mono-tag" id="mediaCount" aria-live="polite">12 Items</div>
@@ -287,7 +273,7 @@
             <span class="eyebrow">03 · 💼 Career Trajectory</span>
             <h2 class="section-title">Experience &amp; Measurable Impact</h2>
             <p class="section-desc">
-              A rare progression from supporting 50,000+ IoT production users to leading enterprise UI/UX design systems and AI-assisted product experiences.
+              From supporting 50,000+ live IoT users on the front lines to shaping enterprise design systems and AI-powered products.
             </p>
           </div>
           <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
@@ -322,7 +308,7 @@
                 <span class="timeline-card__company">TCS · Chennai</span>
               </div>
               <h3 class="timeline-card__role">UI/UX Designer</h3>
-              <p class="timeline-edu-note">Multi-brand Figma design system (<strong>120+ components</strong>, ~40% faster handoff) and WCAG 2.1 AA operational dashboards for <strong>5,000+</strong> daily users.</p>
+              <p class="timeline-edu-note">Multi-brand Figma design system (<strong>120+ components</strong>, ~40% faster handoff) and accessible enterprise workflows for <strong>5,000+</strong> daily users.</p>
             </article>
           </div>
 
@@ -431,42 +417,30 @@
     <section id="contact" class="section">
       <div class="container">
         <div class="contact-card reveal">
-          <div class="contact-card__copy">
-            <span class="eyebrow">05 · 📬 Let's Connect</span>
-            <h2 class="section-title">Looking for a Senior UI/UX Designer who ships systems and motion?</h2>
-            <p class="section-desc">
-              Available for Product Design, Senior UI/UX, Design Systems, and Motion-driven roles. Reach out directly or download my resume.
-            </p>
+          <span class="eyebrow">05 · 📬 Let's Connect</span>
+          <h2 class="section-title contact-card__title">Looking for a Senior UI/UX Designer who ships systems and motion?</h2>
+          <p class="section-desc contact-card__desc">
+            Available for Product Design, Senior UI/UX, Design Systems, and Motion-driven roles. Let's build something people love using.
+          </p>
 
-            <div class="contact-actions">
-              <a href="mailto:mprasathks@gmail.com" class="btn btn--primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-                <span>Email Madhesh</span>
-              </a>
-              <button type="button" class="btn btn--secondary" data-copy-email="mprasathks@gmail.com">
-                <span>Copy Email</span>
-              </button>
-              <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-                <span>📄 Resume PDF</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-links">
-            <a href="tel:+919629219628" class="contact-link-row">
-              <span class="contact-link-row__label">Phone</span>
-              <span class="contact-link-row__val">+91 96292 19628</span>
+          <div class="contact-actions">
+            <button type="button" class="btn btn--secondary" data-copy-email="mprasathks@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>mprasathks@gmail.com</span>
+            </button>
+            <a href="https://www.linkedin.com/in/ksmaddy/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+              <span>LinkedIn ↗</span>
             </a>
-            <a href="mailto:mprasathks@gmail.com" class="contact-link-row">
-              <span class="contact-link-row__label">Email</span>
-              <span class="contact-link-row__val">mprasathks@gmail.com</span>
-            </a>
-            <a href="https://www.linkedin.com/in/ksmaddy/" target="_blank" rel="noopener noreferrer" class="contact-link-row">
-              <span class="contact-link-row__label">LinkedIn</span>
-              <span class="contact-link-row__val">linkedin.com/in/ksmaddy ↗</span>
+            <a href="Resume/Madhesh%20Prasath%20-%20Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Resume PDF</span>
             </a>
           </div>
         </div>
@@ -531,7 +505,7 @@
 
       <h2 class="nda-modal__title" id="ndaModalTitle">Unlock Client &amp; Enterprise Work</h2>
       <p class="nda-modal__desc">
-        Enterprise case studies, commercial campaigns, and internal product explainers are encrypted under NDA. Enter the recruiter passcode to decrypt and view them.
+        Client case studies, commercial campaigns, and internal product explainers are protected under NDA. Enter your recruiter passcode to unlock and view them.
       </p>
 
       <div class="nda-modal__field">
@@ -561,6 +535,6 @@
   <!-- Polite Live Region Toast for Copy-to-Clipboard -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
