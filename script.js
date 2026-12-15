@@ -154,7 +154,7 @@ function initCursorGlow() {
   const baseCtx = baseCanvas ? baseCanvas.getContext('2d') : null;
   const GRID = 22;
   const OFFSET = 11;
-  const RADIUS = 210;
+  const RADIUS = 135;
   const FADE_MS = 1400;
   const trail = [];
   let rafId = null;
@@ -250,6 +250,33 @@ function initCursorGlow() {
     const endY = Math.min(window.innerHeight, Math.ceil((maxY - OFFSET) / GRID) * GRID + OFFSET);
     const rgb = getPalette().glow;
 
+    // Collect bare text rects once per frame for smooth per-dot feathering (no boxy CSS masks)
+    const textRects = [];
+    document
+      .querySelectorAll('.hero-title, .hero-subtitle, .eyebrow, .section-title, .section-desc, .media-card__body')
+      .forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom >= startY - 32 && r.top <= endY + 32 && r.right >= startX - 32 && r.left <= endX + 32) {
+          textRects.push(r);
+        }
+      });
+
+    const getTextFeather = (x, y) => {
+      const feather = 28;
+      let minFactor = 1;
+      for (let i = 0; i < textRects.length; i++) {
+        const r = textRects[i];
+        const dx = Math.max(r.left - x, 0, x - r.right);
+        const dy = Math.max(r.top - y, 0, y - r.bottom);
+        const dist = Math.hypot(dx, dy);
+        if (dist < feather) {
+          const f = dist / feather;
+          if (f < minFactor) minFactor = f;
+        }
+      }
+      return minFactor;
+    };
+
     for (let gx = startX; gx <= endX; gx += GRID) {
       for (let gy = startY; gy <= endY; gy += GRID) {
         let strength = 0;
@@ -264,9 +291,11 @@ function initCursorGlow() {
           }
         }
         if (strength > 0.015) {
+          const feather = getTextFeather(gx, gy);
+          const alpha = Math.min(0.6, strength * 0.65) * (0.12 + 0.88 * feather);
           ctx.beginPath();
-          ctx.arc(gx, gy, 1.45 + strength * 1.3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.95, strength).toFixed(3)})`;
+          ctx.arc(gx, gy, 1.35 + strength * 0.75 * feather, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.fill();
         }
       }
