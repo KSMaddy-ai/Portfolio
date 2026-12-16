@@ -734,7 +734,7 @@ html[data-theme="light"] .icon-moon { display: block; }
 
 .hero-title {
   margin-top: var(--space-4);
-  font-size: clamp(2.15rem, 5vw, 4.25rem);
+  font-size: clamp(1.65rem, 5vw, 4.25rem);
   line-height: 1.28;
   letter-spacing: -0.03em;
 }
@@ -751,9 +751,10 @@ html[data-theme="light"] .icon-moon { display: block; }
 
 .text-accent {
   display: inline-block;
-  padding: 0.05em 0.32em;
+  padding: 0.05em 0.3em;
   margin: 0.14em 0.06em;
   line-height: 1.14;
+  white-space: nowrap;
   border-radius: 10px;
   border: 2px solid #09090B;
   background: var(--color-accent-solid);
