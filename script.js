@@ -98,6 +98,9 @@ function initThemeToggle() {
     void html.offsetHeight;
     requestAnimationFrame(() => {
       html.classList.remove('theme-switching');
+      btn.classList.remove('is-spinning');
+      void btn.offsetWidth;
+      btn.classList.add('is-spinning');
     });
   });
 }
@@ -783,9 +786,18 @@ function initCopyEmail() {
     btn.addEventListener('click', async () => {
       const email = btn.getAttribute('data-copy-email');
       if (!email) return;
+      const labelEl = btn.querySelector('span');
+      const originalText = labelEl ? labelEl.textContent : '';
       try {
         await navigator.clipboard.writeText(email);
         showToastMsg(`Copied ${email} to clipboard`);
+        if (labelEl) {
+          labelEl.textContent = '✓ Copied!';
+          clearTimeout(btn.__copyTimer);
+          btn.__copyTimer = setTimeout(() => {
+            labelEl.textContent = originalText;
+          }, 2000);
+        }
       } catch (e) {
         showToastMsg(`Email: ${email}`);
       }
